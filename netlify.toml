@@ -1,0 +1,6 @@
+# Hedge and Acre is a plain static site (hand-written HTML, no framework,
+# no package manager, no build step). The pages live in the hedge-and-acre/
+# folder, so Netlify publishes that folder as-is.
+[build]
+  publish = "hedge-and-acre"
+  command = ""
