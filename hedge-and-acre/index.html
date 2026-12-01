@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hedge and Acre | Hedge cutting, fencing and paddock care in Surrey and East Sussex</title>
+<meta name="description" content="Tractor contracting for horse yards, small estates and farms of 1 to 50 acres in Surrey and East Sussex: hedge cutting, topping, spraying, fencing, fertiliser and tailored annual care plans.">
+<meta name="theme-color" content="#2f5a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='2' y='15' width='26' height='11' rx='1' fill='%232f5a2c'/%3E%3Cpath d='M5 15 L8 8 L22 8 L25 15Z' fill='%232f5a2c' opacity='.7'/%3E%3Crect x='2' y='26' width='26' height='2' fill='%23c99a1e'/%3E%3C/svg%3E">
+<meta property="og:title" content="Hedge and Acre">
+<meta property="og:description" content="Hedge cutting, fencing and paddock care for 1 to 50 acres in Surrey and East Sussex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hedgerow-green working site — slab-serif signage voice, drag-to-compare scenes as the hero, field-calendar grid as the signature detail */
+:root{
+  --bg:#eef1ea;
+  --surface:#ffffff;
+  --ink:#1d2a1c;
+  --muted:#5b6858;
+  --line:#cfd6c8;
+  --leaf:#2f5a2c;
+  --straw:#c99a1e;
+  --straw-ink:#1d2a1c;
+  --chip:#dfe7d6;
+  --f-display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a12;--surface:#1a241a;--ink:#e6ecdf;--muted:#a3b09c;--line:#2f3d2e;--leaf:#8fc27f;--straw:#e0b43c;--straw-ink:#141a10;--chip:#243224;color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px;font-weight:500}
+p{margin:0}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.mark{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--f-display);color:var(--ink);text-decoration:none}
+.mark svg{flex:none}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--leaf)}
+@media (max-width:640px){nav a:not(.cta-link){display:none}}
+.cta-link{background:var(--leaf);color:var(--bg)!important;padding:8px 14px;border-radius:4px}
+
+/* hero */
+.hero{padding-block:48px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);margin-block:14px 18px}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:34ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--leaf);font-family:var(--f-body);font-size:15px;cursor:pointer}
+.btn.primary{background:var(--straw);border-color:var(--straw);color:var(--straw-ink)}
+.btn.ghost{color:var(--leaf);background:transparent}
+.btn[disabled]{opacity:.6;cursor:wait}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:32px}}
+
+/* before / after */
+.ba{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#cfe0e6;touch-action:pan-y;user-select:none}
+.ba canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba canvas.before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a2c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input[type=range]:focus-visible + .handle{background:var(--straw)}
+.tag{position:absolute;top:12px;font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(20,28,18,.72);color:#fff;padding:6px 9px;border-radius:3px;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.hint{font:400 12px/1.4 var(--f-mono);color:var(--muted);margin-top:10px}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line);margin-block:24px 0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:22px}
+.fact b{display:block;font:700 22px/1.1 var(--f-display)}
+.fact span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+section.block{padding-block:72px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:32px}
+.sec-head p{color:var(--muted);max-width:52ch}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.gallery figcaption h3{margin-bottom:4px}
+.gallery figcaption p{color:var(--muted);font-size:15px}
+.gallery .meta{font:400 12px/1.4 var(--f-mono);color:var(--leaf);margin-top:6px}
+@media (max-width:900px){.gallery{grid-template-columns:1fr;max-width:620px}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.svc{padding:24px 24px 26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.svc:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.svc .sw{grid-row:span 3;width:12px;height:12px;border-radius:2px;margin-top:8px}
+.svc h3{font-size:21px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .when{font:400 12px/1.4 var(--f-mono);color:var(--ink);margin-top:6px}
+@media (max-width:760px){.services{grid-template-columns:1fr}.svc:nth-child(even){padding-left:0;border-left:0}}
+
+/* calendar */
+.cal-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.cal{display:grid;grid-template-columns:150px repeat(12,minmax(38px,1fr));min-width:640px;font-size:14px}
+.cal > div{padding:10px 6px;border-bottom:1px solid var(--line)}
+.cal .mh{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding-block:14px}
+.cal .rl{font-weight:600;padding-left:16px;display:flex;align-items:center;gap:8px}
+.cal .cell{display:flex;align-items:center;padding-inline:0}
+.cal .cell i{display:block;height:14px;width:100%}
+.cal .cell.on i{background:var(--c)}
+.cal .cell.start i{border-radius:7px 0 0 7px;margin-left:4px}
+.cal .cell.end i{border-radius:0 7px 7px 0;margin-right:4px}
+.cal .cell.start.end i{border-radius:7px}
+.cal .last{border-bottom:0}
+.cal-note{font:400 12px/1.5 var(--f-mono);color:var(--muted);margin-top:10px}
+
+/* plan */
+.plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;background:var(--leaf);color:var(--bg);border-radius:8px;padding:44px 40px}
+.plan h2{color:var(--bg)}
+.plan p{opacity:.88;margin-top:14px;max-width:44ch}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.plan li{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:10px}
+.plan li b{display:block;font:600 16px/1.3 var(--f-body)}
+.plan li span{font-size:14px;opacity:.82}
+.plan .unit{display:inline-block;margin-top:22px;font:500 13px/1 var(--f-mono);background:var(--straw);color:var(--straw-ink);padding:8px 12px;border-radius:3px}
+@media (max-width:860px){.plan{grid-template-columns:1fr;padding:32px 22px}.plan ul{grid-template-columns:1fr}}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.who div{border-top:3px solid var(--leaf);padding-top:14px}
+.who p{color:var(--muted);font-size:15px;margin-top:6px}
+@media (max-width:760px){.who{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.about-grid div{border-top:3px solid var(--straw);padding-top:14px}
+.about-grid p{color:var(--muted);font-size:15px;margin-top:6px}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-bottom:80px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px;display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label,legend{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input[type=text],input[type=number],input[type=email],input[type=tel],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:400 15px var(--f-body)}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{font-weight:500;margin:0;display:flex;align-items:center;gap:6px;background:var(--chip);padding:7px 11px;border-radius:20px;cursor:pointer;font-size:14px}
+.status{font-size:14px;color:var(--leaf);min-height:1.2em}
+.status.err{color:#a3341f}
+.fine{font-size:13px;color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+.contact dt{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.contact dd{margin:6px 0 0;font:500 18px/1.3 var(--f-display)}
+@media (max-width:860px){.enq{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Hedge and Acre home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="15" width="26" height="11" rx="1" fill="var(--leaf)"/><path d="M5 15 L8 8 L22 8 L25 15Z" fill="var(--leaf)" opacity=".7"/><rect x="2" y="26" width="26" height="2" fill="var(--straw)"/></svg>
+      Hedge and Acre
+    </a>
+    <nav>
+      <a href="#about">About us</a>
+      <a href="#work">Before &amp; after</a>
+      <a href="#services">Services</a>
+      <a href="#year">The year</a>
+      <a href="#natural">Natural land</a>
+      <a class="cta-link" href="#quote">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Hedge cutting, fencing &amp; paddock care · Surrey and East Sussex</p>
+      <h1>Tidy hedges. <em>Productive</em> paddocks. All year.</h1>
+      <p class="lead">Tractor contracting for horse yards, small estates and farms with 1 to 50 acres. One operator, one well-kept machine, and land that looks cared for every month of the year, whether you want it neat or natural.</p>
+      <div class="btns">
+        <a class="btn primary" href="#quote">Ask for a quote</a>
+        <a class="btn ghost" href="#work">See the difference</a>
+      </div>
+    </div>
+    <div>
+      <div class="ba" data-scene="hedge" style="--pos:50%">
+        <canvas class="after"></canvas><canvas class="before"></canvas>
+        <input type="range" min="0" max="100" value="50" id="ba-hero" aria-label="Drag to compare the hedge before and after cutting">
+        <div class="handle"></div>
+        <span class="tag l">Before</span><span class="tag r">After</span>
+      </div>
+      <p class="hint">Drag across to compare · Field hedge, flailed back to a tight A-shape</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>1 – 50 acres</b><span>Paddocks, parkland, small estates and farms</span></div>
+      <div class="fact"><b>High quality modern equipment</b><span>Well maintained and gentle on your land</span></div>
+      <div class="fact"><b>50 years of expertise</b><span>Practical experience of working the land</span></div>
+      <div class="fact"><b>Old values combined with best practice</b><span>Reliable, courteous and up to date</span></div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="about">
+    <div class="sec-head">
+      <div><p class="eyebrow">About us</p><h2>Big-farm kit and know-how, sized for smaller land</h2></div>
+      <p>Hedge and Acre was set up to give owners of smaller farms, estates and paddocks access to the best machinery, technology and land-management methods. On a few acres, that kit and expertise would never pay for itself. Shared across many clients, it can.</p>
+    </div>
+    <div class="about-grid">
+      <div><h3>The right machine for every job</h3><p>Modern, well-maintained tractors and specialist attachments for cutting, collecting, spraying, seeding and fencing, matched to the size of your land and gentle on paddocks.</p></div>
+      <div><h3>Proven methods, not guesswork</h3><p>Soil testing, planned nutrient and weed programmes and careful timing, the same approach good commercial farms use, applied to your fields and your goals.</p></div>
+      <div><h3>An annual plan you can see in advance</h3><p>Your care plan sets out what we will do and when, so you always know what to expect from each visit and how your land should change through the year.</p></div>
+      <div><h3>A picture history of your land</h3><p>Every visit is photographed from the same fixed points, building a record you can look back through. You can see the change season by season and be part of the decisions along the way.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="work">
+    <div class="sec-head">
+      <div><p class="eyebrow">Before &amp; after</p><h2>What a visit changes</h2></div>
+      <p>Drag each picture to compare. These are illustrations of typical jobs; photos from our own sites will replace them as the season goes on.</p>
+    </div>
+    <div class="gallery">
+      <figure>
+        <div class="ba" data-scene="paddock" style="--pos:50%">
+          <canvas class="after"></canvas><canvas class="before"></canvas>
+          <input type="range" min="0" max="100" value="50" id="ba-topping" aria-label="Drag to compare the paddock before and after topping">
+          <div class="handle"></div>
+          <span class="tag l">Before</span><span class="tag r">After</span>
+        </div>
+        <figcaption><h3>Paddock topping</h3><p>Seed heads, docks and thistles cut down to an even sward so fresh grass comes through.</p><p class="meta">Topper · May to September</p></figcaption>
+      </figure>
+      <figure>
+        <div class="ba" data-scene="weeds" style="--pos:50%">
+          <canvas class="after"></canvas><canvas class="before"></canvas>
+          <input type="range" min="0" max="100" value="50" id="ba-weeds" aria-label="Drag to compare the paddock before and after weed control">
+          <div class="handle"></div>
+          <span class="tag l">Before</span><span class="tag r">After</span>
+        </div>
+        <figcaption><h3>Weed control</h3><p>Ragwort, docks and nettles cleared from grazing so the field is safe and clean for horses.</p><p class="meta">Spraying · spring and early autumn</p></figcaption>
+      </figure>
+      <figure>
+        <div class="ba" data-scene="poached" style="--pos:50%">
+          <canvas class="after"></canvas><canvas class="before"></canvas>
+          <input type="range" min="0" max="100" value="50" id="ba-reseed" aria-label="Drag to compare the poached paddock before and after renovation">
+          <div class="handle"></div>
+          <span class="tag l">Before</span><span class="tag r">After</span>
+        </div>
+        <figcaption><h3>Paddock renovation</h3><p>Winter-poached ground harrowed, rolled and overseeded back to a thick, level sward, and the broken fence line repaired.</p><p class="meta">Harrow, roller, overseeder, fencing · spring</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="services">
+    <div class="sec-head">
+      <div><p class="eyebrow">Services</p><h2>Everything a paddock needs</h2></div>
+      <p>Book a single job or put the whole year on a care plan tailored to your goals. Each visit is done with the right attachment for the job and the ground conditions on the day.</p>
+    </div>
+    <div class="services" id="svc-list"></div>
+  </section>
+
+  <section class="block wrap" id="year">
+    <div class="sec-head">
+      <div><p class="eyebrow">The year on the land</p><h2>When each job happens</h2></div>
+      <p>Grassland work follows the weather and the growing season. This is the rhythm we plan a typical paddock year around.</p>
+    </div>
+    <div class="cal-scroll"><div class="cal" id="cal" role="table" aria-label="Months when each service is carried out"></div></div>
+    <p class="cal-note">Exact timing moves with soil conditions. Hedges are not cut between 1 March and 31 August, the bird nesting season. Meadows are cut once, after the flowers have seeded. Fencing is done mainly October to March, but repairs can be booked any time.</p>
+  </section>
+
+  <section class="block wrap">
+    <div class="plan">
+      <div>
+        <p class="eyebrow" style="color:inherit;opacity:.75">Annual care plan</p>
+        <h2>A plan built around what you want from your land</h2>
+        <p>Every care plan is tailored to your land and your priorities. Whether you want to keep costs down, have land that looks its best, or get the most grazing and hay from every acre, we walk the site with you and build the plan around that goal.</p>
+        <p>Then we visit on a schedule, so grass, hedges, soil and fences never get away from you. You get one price for the year and one person who knows your fields.</p>
+        <span class="unit">Customised plan · priced per acre, per year</span>
+      </div>
+      <ul>
+        <li><b>Topping</b><span>Through the growing season to keep the sward even</span></li>
+        <li><b>Chain harrowing</b><span>Spreads droppings, lifts dead grass and levels molehills</span></li>
+        <li><b>Rolling</b><span>Spring roll to firm and level winter ground</span></li>
+        <li><b>Weed control</b><span>Targeted spraying of ragwort, docks and thistles</span></li>
+        <li><b>Hedge cutting</b><span>An annual trim in the autumn and winter window</span></li>
+        <li><b>Overseeding &amp; tining</b><span>Autumn renovation to thicken the sward and relieve compaction</span></li>
+        <li><b>Soil and fertiliser</b><span>Optional soil test and spring fertiliser, at the rates your ground needs</span></li>
+        <li><b>Fence check</b><span>Optional yearly walk of every fence line, with small repairs done on the spot</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block wrap" id="natural">
+    <div class="sec-head">
+      <div><p class="eyebrow">Neat or natural</p><h2>Land kept your way, including wild</h2></div>
+      <p>Not every field needs to look like a lawn. If you want your land to look natural, or to give part of it back to nature, we manage it for wildlife instead of tidiness. Many clients mix both: neat paddocks near the house, wilder ground beyond.</p>
+    </div>
+    <div class="who">
+      <div><h3>Wildflower meadows</h3><p>One late-summer cut-and-collect in place of regular topping, so flowers set seed and the soil gets less rich each year. Yellow rattle and native wildflower seed sown to thin the grass.</p></div>
+      <div><h3>Wilder hedges</h3><p>Hedges cut every two or three years, or left to grow tall and thick for nesting birds and winter berries. Gaps planted up with native whips.</p></div>
+      <div><h3>Wildlife margins</h3><p>Uncut strips, tussocky corners and field edges left for insects and small mammals. Only what has to go, such as ragwort, is treated, by hand rather than blanket spraying.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Who we work for</p><h2>Built for smaller land</h2></div>
+      <p>Big farm contractors rarely want a one-acre paddock. We are set up for exactly that size of job, from 1 acre up to 50.</p>
+    </div>
+    <div class="who">
+      <div><h3>Horse yards</h3><p>Grazing kept clean, safe and growing, and post-and-rail fencing kept sound, with work timed around turnout and rotation.</p></div>
+      <div><h3>Small estates</h3><p>Parkland, field margins, boundary hedges and fencing kept looking their best through the year.</p></div>
+      <div><h3>Farms</h3><p>Extra capacity for hedge cutting and grassland jobs when your own kit is busy.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="trust">
+    <div class="sec-head">
+      <div><p class="eyebrow">Insured and qualified</p><h2>Safe hands on your land</h2></div>
+      <p>Every job is fully insured, and the person in the cab holds the right qualification for the work. Copies of our insurance and certificates are available on request.</p>
+    </div>
+    <div class="who">
+      <div><h3>Fully insured</h3><p>Public liability and contract work cover, plus insurance on all our machinery, so you are protected if anything goes wrong on your property.</p></div>
+      <div><h3>Certified for spraying</h3><p>Spraying is only done by operators holding NPTC / City &amp; Guilds pesticide certificates, using a sprayer tested under the National Sprayer Testing Scheme. Every application is recorded.</p></div>
+      <div><h3>Trained on every machine</h3><p>Operators are trained in tractor-mounted hedge cutting and safe machinery use, and follow the legal rules on hedge cutting seasons, fertiliser spreading and fuel.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap enq" id="quote">
+    <div>
+      <p class="eyebrow">Get a quote</p>
+      <h2>Tell us about your land</h2>
+      <p style="color:var(--muted);margin-top:14px;max-width:40ch">We walk every site before quoting. Send us the details and we will be in touch to arrange a visit.</p>
+      <dl class="contact">
+        <dt>Phone</dt><dd><a href="tel:+447438990031" style="color:inherit;text-decoration:none">07438 990031</a></dd>
+        <dt>Email</dt><dd><a href="mailto:interest@hedgeandacre.com" style="color:inherit;text-decoration:none">interest@hedgeandacre.com</a></dd>
+        <dt>Area covered</dt><dd>Surrey and East Sussex</dd>
+        <dt>Insurance</dt><dd>Fully insured; certificates on request</dd>
+      </dl>
+    </div>
+    <!-- Netlify Forms: every field the form sends must exist in this static HTML -->
+    <form id="qform" name="enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+      <input type="hidden" name="services" id="q-services">
+      <div class="row2">
+        <div><label for="q-name">Your name</label><input type="text" id="q-name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+        <div><label for="q-place">Town or postcode</label><input type="text" id="q-place" name="location" autocomplete="postal-code" placeholder="Horsham, RH12" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" placeholder="jane@example.com"></div>
+        <div><label for="q-phone">Phone</label><input type="tel" id="q-phone" name="phone" autocomplete="tel" placeholder="07700 900123"></div>
+      </div>
+      <div class="row2">
+        <div><label for="q-acres">Acreage (approx.)</label><input type="number" id="q-acres" name="acres" min="0" step="0.5" placeholder="8"></div>
+        <div><label for="q-hedge">Hedge length (metres, if known)</label><input type="number" id="q-hedge" name="hedge_metres" min="0" placeholder="400"></div>
+      </div>
+      <div class="row2">
+        <div><label for="q-fence">Fencing needed (metres, if known)</label><input type="number" id="q-fence" name="fence_metres" min="0" placeholder="120"></div>
+        <div><label for="q-ftype">Fence type</label><input type="text" id="q-ftype" name="fence_type" placeholder="3-rail post and rail"></div>
+      </div>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="checks" id="q-svcs"></div>
+      </fieldset>
+      <div><label for="q-notes">Anything else</label><textarea id="q-notes" name="notes" placeholder="Access via the yard gate; horses are rotated between three paddocks."></textarea></div>
+      <div class="btns" style="margin-top:0"><button class="btn primary" type="submit" id="q-send">Send enquiry</button></div>
+      <p class="status" id="q-status" aria-live="polite"></p>
+      <p class="fine">We only use your details to reply to your enquiry. See our <a href="/privacy.html">privacy notice</a>.</p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Hedge and Acre · Tractor contracting · Fully insured, qualified operators</span><span>Surrey and East Sussex · <a href="/privacy.html">Privacy</a></span></div></footer>
+
+<script>
+(function(){
+/* ---------- services & calendar data ---------- */
+var SVC=[
+ {n:"Hedge cutting",c:"#3f7a3a",d:"Man-and-machine flail cutting, shaped to a tight A-profile that thickens the hedge at the base.",m:[9,10,11,12,1,2]},
+ {n:"Field topping",c:"#8bb04f",d:"Cuts seed heads and weeds to an even height so palatable grass comes back.",m:[5,6,7,8,9]},
+ {n:"Spraying",c:"#c99a1e",d:"Targeted weed control for ragwort, docks, nettles and thistles.",m:[4,5,6,9]},
+ {n:"Overseeding",c:"#5c9e8a",d:"Fresh seed drilled into thin or poached areas to thicken the sward.",m:[4,9]},
+ {n:"Hollow tining",c:"#8a6a4a",d:"Relieves compaction so water and air reach the roots.",m:[3,10,11]},
+ {n:"Rolling",c:"#7a8794",d:"Firms and levels ground after winter and frost heave.",m:[3,4]},
+ {n:"Chain harrowing",c:"#a07a3a",d:"Pulls out dead grass, spreads droppings and flattens molehills.",m:[2,3,4,10]},
+ {n:"Soil testing &amp; fertiliser",c:"#b85c38",d:"Soil sampled first, then fertiliser spread at the right rate so grass grows without waste or run-off.",m:[2,3,4,9]},
+ {n:"Fencing",c:"#5a4a7a",d:"Post and rail and stock fencing put up, repaired or replaced, with field gates hung to match.",m:[10,11,12,1,2,3]},
+ {n:"Meadows &amp; rewilding",c:"#b0789a",d:"Late-summer cut-and-collect, yellow rattle and wildflower seeding, and wild margins left for insects and birds.",m:[7,8,9,10]}
+];
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function range(m){var a=m.slice().sort(function(x,y){return x-y});var s=[];var i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;s.push([a[i],a[j]]);i=j+1}
+  if(s.length>1&&s[0][0]===1&&s[s.length-1][1]===12){var f=s.shift();s[s.length-1]=[s[s.length-1][0],f[1]]}
+  return s.map(function(r){return MN[r[0]-1]+(r[0]===r[1]?"":" – "+MN[r[1]-1])}).join(", ")}
+
+var list=document.getElementById("svc-list");
+SVC.forEach(function(s){var d=document.createElement("div");d.className="svc";
+  d.innerHTML='<span class="sw" style="background:'+s.c+'"></span><h3>'+s.n+'</h3><p>'+s.d+'</p><p class="when">'+range(s.m)+'</p>';list.appendChild(d)});
+
+var cal=document.getElementById("cal"),h='<div class="mh" role="columnheader"></div>';
+MN.forEach(function(m){h+='<div class="mh" role="columnheader">'+m+'</div>'});
+SVC.forEach(function(s,ri){var last=ri===SVC.length-1?" last":"";
+  h+='<div class="rl'+last+'" role="rowheader"><span class="sw" style="width:10px;height:10px;border-radius:2px;background:'+s.c+'"></span>'+s.n+'</div>';
+  for(var k=1;k<=12;k++){var on=s.m.indexOf(k)>-1,prev=s.m.indexOf(k===1?13:k-1)>-1,next=s.m.indexOf(k===12?13:k+1)>-1;
+    var cls="cell"+last+(on?" on":"")+(on&&!prev?" start":"")+(on&&!next?" end":"");
+    h+='<div class="'+cls+'" role="cell" style="--c:'+s.c+'" aria-label="'+MN[k-1]+(on?": yes":": no")+'"><i></i></div>'}});
+cal.innerHTML=h;
+
+var qs=document.getElementById("q-svcs");
+SVC.forEach(function(s,i){qs.insertAdjacentHTML("beforeend",'<label><input type="checkbox" value="'+s.n.replace("&amp;","and")+'"> '+s.n+'</label>')});
+qs.insertAdjacentHTML("beforeend",'<label><input type="checkbox" value="Annual care plan"> Annual care plan</label>');
+
+/* ---------- enquiry: sent to Netlify Forms, which emails it on ---------- */
+var form=document.getElementById("qform"),st=document.getElementById("q-status"),btn=document.getElementById("q-send");
+function v(id){return document.getElementById(id).value.trim()}
+form.addEventListener("submit",function(e){e.preventDefault();
+  st.classList.remove("err");
+  if(!v("q-name")||!v("q-place")){st.classList.add("err");st.textContent="Please add your name and town or postcode so we know where the land is.";return}
+  if(!v("q-email")&&!v("q-phone")){st.classList.add("err");st.textContent="Please add an email address or phone number so we can reply.";return}
+  var sv=[].slice.call(qs.querySelectorAll("input:checked")).map(function(x){return x.value});
+  document.getElementById("q-services").value=sv.length?sv.join(", "):"Not sure yet";
+  var body=new URLSearchParams(new FormData(form)).toString();
+  btn.disabled=true;st.textContent="Sending…";
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+   .then(function(r){if(!r.ok)throw new Error(r.status);
+     form.reset();st.textContent="Thank you. Your enquiry has been sent and we will be in touch shortly."})
+   .catch(function(){st.classList.add("err");
+     st.innerHTML='Sorry, that did not send. Please call <a href="tel:+447438990031">07438 990031</a> or email <a href="mailto:interest@hedgeandacre.com">interest@hedgeandacre.com</a>.'})
+   .then(function(){btn.disabled=false})});
+
+/* ---------- illustrated scenes ---------- */
+var W=800,H=500;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(r,arr){return arr[Math.floor(r()*arr.length)]}
+function sky(c,hz){var g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,"#a9c9d8");g.addColorStop(1,"#e6eee4");c.fillStyle=g;c.fillRect(0,0,W,hz+40)}
+function hills(c,r,hz){var cols=["#9db58f","#86a47a"];for(var l=0;l<2;l++){c.fillStyle=cols[l];c.beginPath();c.moveTo(0,hz);
+  var ph=r()*6;for(var x=0;x<=W;x+=10){c.lineTo(x,hz-18+l*8-14*Math.sin(x/(140-l*30)+ph)-6*Math.sin(x/37+ph))}c.lineTo(W,hz+20);c.lineTo(0,hz+20);c.fill()}}
+function ground(c,hz,a,b){var g=c.createLinearGradient(0,hz,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,hz,W,H-hz)}
+function tree(c,r,x,y,s){c.fillStyle="#4a3a2a";c.fillRect(x-3*s,y-40*s,6*s,40*s);var cols=["#3d6534","#4a7a3d","#365a2e"];
+  for(var i=0;i<26;i++){c.fillStyle=pick(r,cols);c.beginPath();c.arc(x+(r()-.5)*60*s,y-55*s-(r())*40*s,(10+r()*12)*s,0,7);c.fill()}}
+/* post-and-rail fence: same layout both sides (fixed seed); before = weathered, leaning, snapped and missing rails; after = sound and freshly repaired */
+function fence(c,hz,after){var fr=rng(777),base=hz+30,h=44,gap=64,P=[],x,i;
+  for(x=12;x<W+gap;x+=gap){var q=fr(),s=fr(),t=fr(),ln=0,ph=h;
+    if(!after){if(q<.24)ln=(s<.5?-1:1)*(.16+t*.22);else if(q<.32)ph=h*.42}
+    P.push({x:x,ln:ln,h:ph})}
+  function at(p,f){return[p.x+Math.sin(p.ln)*h*f,base-Math.cos(p.ln)*h*f]}
+  function rail(a,b){c.lineCap="butt";c.strokeStyle=after?"#9a774b":"#6c6457";c.lineWidth=4.2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    c.strokeStyle=after?"#c9a777":"#857c6d";c.lineWidth=1.1;c.beginPath();c.moveTo(a[0],a[1]-1.6);c.lineTo(b[0],b[1]-1.6);c.stroke();c.lineCap="round"}
+  P.forEach(function(p){c.save();c.translate(p.x,base);c.rotate(p.ln);
+    c.fillStyle=after?"#7d5f3d":"#5c544a";c.fillRect(-3.6,-p.h,7.2,p.h+4);
+    c.fillStyle=after?"#b38e5e":"#776f62";c.fillRect(-3.6,-p.h,7.2,2.2);
+    if(!after&&p.h<h){c.fillStyle="#8c8272";c.beginPath();c.moveTo(-3.6,-p.h);c.lineTo(-1.2,-p.h-6);c.lineTo(1.2,-p.h-1.5);c.lineTo(3.6,-p.h-4.5);c.lineTo(3.6,-p.h);c.fill()}
+    if(!after){c.fillStyle="rgba(110,130,70,.7)";for(var k=0;k<3;k++)c.fillRect(-3.6+fr()*5,-p.h*fr(),2,2)}
+    c.restore()});
+  for(i=0;i<P.length-1;i++){[.82,.52,.22].forEach(function(f){var q=fr(),a=at(P[i],f),b=at(P[i+1],f);
+    if(after){rail(a,b);return}
+    var la=P[i].h<f*h,lb=P[i+1].h<f*h;
+    if(la&&lb)return;
+    if(la){rail(b,[a[0]+8,base+3]);return}
+    if(lb){rail(a,[b[0]-8,base+3]);return}
+    if(q<.52)rail(a,b);
+    else if(q<.7){}
+    else if(q<.86)rail(a,[b[0]-10,base+3]);
+    else{var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+15;rail(a,[mx-2,my]);rail(b,[mx+3,my+5])}})}
+}
+function blade(c,x,y,len,lean,col,w){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+lean*.4,y-len*.6,x+lean,y-len);c.stroke()}
+function persp(y,hz){return Math.max(0,(y-hz)/(H-hz))}
+
+var scenes={
+ hedge:function(c,r,after){var hz=200,base=392;sky(c,hz);hills(c,r,hz);ground(c,hz,"#8fae66","#5f8a42");tree(c,r,690,hz+6,0.7);
+  var top=[],x;
+  if(!after){var y=0,vv=0;for(x=0;x<=W;x+=4){vv+=(r()-.5)*6;vv*=.9;y+=vv;y=Math.max(-40,Math.min(40,y));top.push(base-196+y-26*Math.sin(x/90)-16*Math.sin(x/31))}}
+  else{for(x=0;x<=W;x+=4)top.push(base-128+Math.sin(x/15)*0.8)}
+  function T(xx){return top[Math.max(0,Math.min(top.length-1,Math.round(xx/4)))]}
+  c.fillStyle=after?"#2f4f25":"#2b4722";c.beginPath();c.moveTo(0,base+ (after?2:22));
+  for(x=0;x<=W;x+=4)c.lineTo(x,T(x));c.lineTo(W,base+(after?2:22));c.fill();
+  var leafA=["#2f5a26","#3b6b2e","#4c7d36","#264a20","#5a8a3e"],leafB=["#36602b","#3f6c30","#4a7a35","#2d5425"];
+  var n=after?11000:9000;
+  for(var i=0;i<n;i++){x=r()*W;var t=T(x),bot=base+(after?0:20);var yy=t+Math.pow(r(),after?1:0.8)*(bot-t);
+    var d=(yy-t)/(bot-t);c.fillStyle=pick(r,after?leafB:leafA);c.globalAlpha=1-d*0.35;
+    c.beginPath();c.ellipse(x,yy,after?1.6+r()*1.6:2+r()*3.5,after?1.2+r()*1.2:1.5+r()*2.6,r()*3,0,7);c.fill()}
+  c.globalAlpha=1;
+  if(after){
+    for(i=0;i<1400;i++){x=r()*W;c.fillStyle=pick(r,["#9cb85a","#88a84e","#b4c870"]);c.fillRect(x,T(x)-1+r()*5,1.6,1.2)}
+    c.fillStyle="rgba(255,255,230,.10)";c.beginPath();c.moveTo(0,T(0));for(x=0;x<=W;x+=4)c.lineTo(x,T(x));c.lineTo(W,T(W)+12);c.lineTo(0,T(0)+12);c.fill();
+  } else {
+    for(i=0;i<46;i++){x=r()*W;var sy=T(x)+10,len=50+r()*110,ln=(r()-.5)*60;c.strokeStyle="#4a3b26";c.lineWidth=1.2;c.beginPath();c.moveTo(x,sy);c.quadraticCurveTo(x+ln*.3,sy-len*.6,x+ln,sy-len);c.stroke();
+      for(var k=0;k<9;k++){var tt=k/9;var lx=x+ln*tt*tt+ (ln*.3)*2*tt*(1-tt) ,ly=sy-len*(1.2*tt-.2*tt*tt);c.fillStyle=pick(r,leafA);c.beginPath();c.ellipse(lx+(r()-.5)*6,ly,3,2,r()*3,0,7);c.fill()}}
+    for(i=0;i<22;i++){x=r()*W;var by=base+10;c.strokeStyle="#5a2f35";c.lineWidth=1.5;c.beginPath();c.moveTo(x,by-30);c.quadraticCurveTo(x+(r()-.3)*80,by-90,x+(r()-.3)*120,by+20+r()*50);c.stroke()}
+  }
+  var vb=[];for(i=0;i<(after?2600:2200);i++){var y2=base+(after?0:16)+r()*(H-base);vb.push([r()*W,y2])}
+  vb.sort(function(a,b){return a[1]-b[1]});
+  vb.forEach(function(p){var s=persp(p[1],hz);if(after)blade(c,p[0],p[1],(3+r()*6)*s,(r()-.5)*3,pick(r,["#6e9a45","#7aa64c","#5f8a3e","#8ab05a"]),1.1);
+    else{blade(c,p[0],p[1],(18+r()*42)*s,(r()-.5)*18,pick(r,["#7a9a48","#8aa858","#6a8a3e","#a9a865"]),1.2);if(r()<.08){c.fillStyle="#c8b98a";c.fillRect(p[0]+(r()-.5)*6,p[1]-(30+r()*30)*s,2,6)}}});
+ },
+ paddock:function(c,r,after){var hz=226;sky(c,hz);hills(c,r,hz);ground(c,hz,after?"#8db45e":"#90a65a",after?"#6a9a46":"#6c8a40");fence(c,hz,true);tree(c,r,120,hz+8,0.8);
+  if(after){var vp=W*0.55;c.save();c.beginPath();c.rect(0,hz+22,W,H);c.clip();
+    for(var i=-12;i<14;i++){var x0=vp+i*130,x1=vp+(i+1)*130;c.fillStyle=i%2?"rgba(255,255,220,.13)":"rgba(20,50,10,.08)";c.beginPath();c.moveTo(vp+i*6,hz+22);c.lineTo(vp+(i+1)*6,hz+22);c.lineTo(x1,H);c.lineTo(x0,H);c.fill()}c.restore();
+    var pts=[];for(i=0;i<5000;i++)pts.push([r()*W,hz+22+r()*(H-hz-22)]);pts.sort(function(a,b){return a[1]-b[1]});
+    pts.forEach(function(p){var s=persp(p[1],hz);blade(c,p[0],p[1],(2+r()*6)*s,(r()-.5)*3,pick(r,["#5f8e3e","#78a64c","#8bb45a","#6c9a44"]),1)});
+    return}
+  var items=[];for(var i=0;i<5200;i++)items.push({t:"g",x:r()*W,y:hz+20+Math.pow(r(),.8)*(H-hz-20)});
+  for(i=0;i<26;i++)items.push({t:"d",x:r()*W,y:hz+40+r()*(H-hz-40)});
+  for(i=0;i<34;i++)items.push({t:"th",x:r()*W,y:hz+30+r()*(H-hz-30)});
+  items.sort(function(a,b){return a.y-b.y});
+  items.forEach(function(p){var s=persp(p.y,hz),q=.15+.85*s;
+    if(p.t==="g"){blade(c,p.x,p.y,(20+r()*50)*q,(r()-.5)*22*q,pick(r,["#7c9a46","#8aa64e","#6a8a3c","#9aa860","#a8a46a"]),1.1);
+      if(r()<.25){c.fillStyle=pick(r,["#c9b88c","#b9a070","#d8c89a"]);c.beginPath();c.ellipse(p.x+(r()-.5)*10*q,p.y-(45+r()*25)*q,1.5*q+.5,5*q+1,0,0,7);c.fill()}}
+    else if(p.t==="d"){for(var k=0;k<7;k++){c.fillStyle=pick(r,["#3f5a2a","#4a682f","#56722f"]);c.beginPath();c.ellipse(p.x+(r()-.5)*28*q,p.y-8*q,6*q+1,20*q+2,(r()-.5)*1.6,0,7);c.fill()}
+      c.strokeStyle="#7a3f22";c.lineWidth=2.5*q+.5;c.beginPath();c.moveTo(p.x,p.y-10*q);c.lineTo(p.x+3*q,p.y-80*q);c.stroke();
+      for(k=0;k<12;k++){c.fillStyle="#8a4a2a";c.fillRect(p.x+(r()-.5)*10*q,p.y-(40+k*3.5)*q,3*q+.5,2*q+.5)}}
+    else{c.strokeStyle="#5a7040";c.lineWidth=1.8*q+.3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y-60*q);c.stroke();
+      for(k=0;k<4;k++){c.beginPath();c.moveTo(p.x,p.y-(15+k*10)*q);c.lineTo(p.x+(k%2?-12:12)*q,p.y-(22+k*10)*q);c.stroke()}
+      c.fillStyle="#9a62a8";c.beginPath();c.arc(p.x,p.y-64*q,5*q+1,0,7);c.fill();c.fillStyle="#5d7a3e";c.beginPath();c.arc(p.x,p.y-58*q,4*q+1,0,7);c.fill()}});
+ },
+ weeds:function(c,r,after){var hz=210;sky(c,hz);hills(c,r,hz);ground(c,hz,"#8fb25c","#5f9040");fence(c,hz,true);tree(c,r,660,hz+8,0.75);
+  var items=[];for(var i=0;i<4200;i++)items.push({t:"g",x:r()*W,y:hz+20+r()*(H-hz-20)});
+  if(!after){for(i=0;i<70;i++)items.push({t:"rw",x:r()*W,y:hz+28+Math.pow(r(),.7)*(H-hz-28)});
+    for(i=0;i<16;i++)items.push({t:"d",x:r()*W,y:hz+40+r()*(H-hz-40)});
+    for(i=0;i<10;i++)items.push({t:"n",x:r()*W,y:hz+40+r()*(H-hz-40)})}
+  items.sort(function(a,b){return a.y-b.y});
+  items.forEach(function(p){var s=persp(p.y,hz),q=.15+.85*s;
+    if(p.t==="g")blade(c,p.x,p.y,(after?8+r()*10:10+r()*16)*q,(r()-.5)*8*q,pick(r,after?["#5f9440","#72a64c","#84b458","#6a9c46"]:["#6a9440","#7aa24a","#8aa850","#5f8a3c"]),1.1);
+    else if(p.t==="rw"){c.strokeStyle="#4f6a30";c.lineWidth=1.6*q+.3;var ht=(55+r()*30)*q;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+(r()-.5)*6*q,p.y-ht);c.stroke();
+      for(var k=0;k<3;k++){c.fillStyle="#4a6a2c";c.beginPath();c.ellipse(p.x+(k%2?-7:7)*q,p.y-(12+k*14)*q,6*q+.5,2.5*q+.5,(k%2?.5:-.5),0,7);c.fill()}
+      for(k=0;k<16;k++){c.fillStyle=k%4?"#f0c72c":"#d9a816";c.beginPath();c.arc(p.x+(r()-.5)*22*q,p.y-ht+(r()-.5)*7*q,2.6*q+.6,0,7);c.fill()}}
+    else if(p.t==="d"){for(var k2=0;k2<7;k2++){c.fillStyle=pick(r,["#3f5a2a","#4a682f"]);c.beginPath();c.ellipse(p.x+(r()-.5)*28*q,p.y-8*q,6*q+1,20*q+2,(r()-.5)*1.6,0,7);c.fill()}
+      c.strokeStyle="#7a3f22";c.lineWidth=2.5*q+.5;c.beginPath();c.moveTo(p.x,p.y-10*q);c.lineTo(p.x+3*q,p.y-75*q);c.stroke()}
+    else{for(var k3=0;k3<14;k3++){c.fillStyle=pick(r,["#2f4f24","#3a5c2a"]);c.beginPath();c.ellipse(p.x+(r()-.5)*24*q,p.y-r()*55*q,5*q+1,3*q+1,r()*3,0,7);c.fill()}}});
+ },
+ poached:function(c,r,after){var hz=214;sky(c,hz);hills(c,r,hz);ground(c,hz,"#8db05c","#5e8e40");fence(c,hz,after);tree(c,r,110,hz+8,0.7);
+  if(!after){var mud=[[400,hz+40,90,16],[420,hz+110,230,60],[300,H-40,300,90],[620,H-90,140,50],[180,hz+150,120,40]];
+    mud.forEach(function(m){for(var i=0;i<40;i++){c.fillStyle=pick(r,["#6a4e32","#7a5a3a","#5a4028","#84653f"]);c.beginPath();c.ellipse(m[0]+(r()-.5)*m[2]*1.4,m[1]+(r()-.5)*m[3]*1.2,m[2]*(.2+r()*.3),m[3]*(.2+r()*.3),0,0,7);c.fill()}
+      for(i=0;i<40;i++){var s=persp(m[1],hz);c.fillStyle="rgba(40,26,14,.55)";c.beginPath();c.ellipse(m[0]+(r()-.5)*m[2]*1.3,m[1]+(r()-.5)*m[3],5*s+1,3*s+1,0,0,7);c.fill()}
+      for(i=0;i<8;i++){var s2=persp(m[1],hz);c.fillStyle="rgba(170,190,200,.55)";c.beginPath();c.ellipse(m[0]+(r()-.5)*m[2],m[1]+(r()-.5)*m[3]*.8,10*s2+2,3*s2+1,0,0,7);c.fill()}});
+    var pts=[];for(var i=0;i<3600;i++)pts.push([r()*W,hz+22+r()*(H-hz-22)]);pts.sort(function(a,b){return a[1]-b[1]});
+    pts.forEach(function(p){var bad=mud.some(function(m){return Math.abs(p[0]-m[0])<m[2]*.6&&Math.abs(p[1]-m[1])<m[3]*.6});if(bad)return;var s=persp(p[1],hz);
+      blade(c,p[0],p[1],(5+r()*12)*(.15+.85*s),(r()-.5)*6,pick(r,["#7a9a48","#8aa858","#6a8a3e","#9aa060"]),1)});
+    for(i=0;i<9;i++){var x=r()*W,y=hz+40+r()*(H-hz-60),s3=.2+.8*persp(y,hz);c.fillStyle="#5a4028";c.beginPath();c.ellipse(x,y,14*s3,7*s3,0,Math.PI,0);c.fill()}
+  } else {
+    var pts2=[];for(var j=0;j<6500;j++)pts2.push([r()*W,hz+22+r()*(H-hz-22)]);pts2.sort(function(a,b){return a[1]-b[1]});
+    pts2.forEach(function(p){var s=persp(p[1],hz);blade(c,p[0],p[1],(6+r()*10)*(.15+.85*s),(r()-.5)*5,pick(r,["#5f9a42","#74ac4e","#86bc5c","#6aa448","#94c466"]),1.1)});
+    c.strokeStyle="rgba(255,255,220,.12)";c.lineWidth=1;for(var x2=-600;x2<W+600;x2+=26){c.beginPath();c.moveTo(W*0.5+(x2-W*0.5)*0.06,hz+22);c.lineTo(x2,H);c.stroke()}
+  }
+ }
+};
+
+var seeds={hedge:11,paddock:23,weeds:37,poached:51};
+function render(box){var dpr=Math.min(window.devicePixelRatio||1,2),w=box.clientWidth,h=box.clientHeight;if(!w)return;
+  [["after",true],["before",false]].forEach(function(o){var el=box.querySelector("canvas."+o[0]);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+    var c=el.getContext("2d");c.setTransform(el.width/W,0,0,el.height/H,0,0);c.lineCap="round";
+    scenes[box.dataset.scene](c,rng(seeds[box.dataset.scene]+(o[1]?100:0)),o[1])})}
+var boxes=[].slice.call(document.querySelectorAll(".ba"));
+boxes.forEach(function(b){var inp=b.querySelector("input");inp.addEventListener("input",function(){b.style.setProperty("--pos",inp.value+"%")});render(b)});
+var lw=0,tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){if(innerWidth!==lw){lw=innerWidth;boxes.forEach(render)}},150)});
+lw=innerWidth;
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){boxes.forEach(render)});
+})();
+</script>
+</body>
+</html>
